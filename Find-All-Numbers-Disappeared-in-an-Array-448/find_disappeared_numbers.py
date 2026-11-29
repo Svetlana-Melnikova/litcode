@@ -1,13 +1,14 @@
 class Solution:
     def findDisappearedNumbers(self, nums: list[int]) -> list[int]:
+        for num in nums:
+            index = abs(num) - 1
+            if nums[index] > 0:
+                nums[index] = -nums[index]
 
-        len_nums = len(nums)
-        present = set(nums)
-        ls = []
+        missing = []
 
-        for num in range(1, len_nums + 1):
-            if num not in present:
-                ls.append(num)
+        for index, num in enumerate(nums):
+            if num > 0:
+                missing.append(index + 1)
 
-        return ls
-
+        return missing
